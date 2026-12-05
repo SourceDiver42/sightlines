@@ -1,0 +1,198 @@
+{
+ "type": "bundle",
+ "id": "bundle--499bd7ad-b0f2-50e5-96c6-b3d2f0745fd4",
+ "objects": [
+  {
+   "type": "marking-definition",
+   "spec_version": "2.1",
+   "id": "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9",
+   "created": "2017-01-20T00:00:00.000Z",
+   "definition_type": "tlp",
+   "name": "TLP:WHITE",
+   "definition": {
+    "tlp": "white"
+   }
+  },
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "created": "2026-01-01T00:00:00.000Z",
+   "modified": "2026-01-01T00:00:00.000Z",
+   "name": "analyze",
+   "identity_class": "organization"
+  },
+  {
+   "type": "campaign",
+   "spec_version": "2.1",
+   "id": "campaign--c6c0db77-9bfe-5958-b059-511b33cab0fd",
+   "created": "2026-11-30T00:00:00.000Z",
+   "modified": "2026-12-01T23:59:59.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Campaign tlsh-5fbace1c",
+   "description": "TLSH similarity cluster shared by 3 samples",
+   "first_seen": "2026-11-30T00:00:00.000Z",
+   "last_seen": "2026-12-01T23:59:59.000Z"
+  },
+  {
+   "type": "malware",
+   "spec_version": "2.1",
+   "id": "malware--5992e751-2c19-5b49-846a-67884fed527c",
+   "created": "2026-09-15T00:00:00.000Z",
+   "modified": "2026-12-04T23:59:59.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "agenttesla",
+   "is_family": true,
+   "malware_types": [
+    "unknown"
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9d5c543a-eb7e-5b53-8376-c96540e760e6",
+   "created": "2026-11-30T00:00:00.000Z",
+   "modified": "2026-11-30T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "uses",
+   "source_ref": "campaign--c6c0db77-9bfe-5958-b059-511b33cab0fd",
+   "target_ref": "malware--5992e751-2c19-5b49-846a-67884fed527c"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--a1cb2020-7651-5876-b805-3c88ee793d40",
+   "created": "2026-11-30T00:00:00.000Z",
+   "modified": "2026-11-30T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Sample 21db05c5c54f864d",
+   "description": "SHA-256 of a sample (agenttesla); get it from MalwareBazaar",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern_type": "stix",
+   "pattern": "[file:hashes.'SHA-256' = '21db05c5c54f864dea355610b913b1ff1ae5c2c46fdc2f2deab5b2064c3f0d86']",
+   "valid_from": "2026-11-30T00:00:00.000Z"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--59325513-8172-5ea3-83c6-0ca0b5185d0a",
+   "created": "2026-11-30T00:00:00.000Z",
+   "modified": "2026-11-30T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--a1cb2020-7651-5876-b805-3c88ee793d40",
+   "target_ref": "campaign--c6c0db77-9bfe-5958-b059-511b33cab0fd"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--da1101bb-bd84-54bb-afd7-270a83591326",
+   "created": "2026-11-30T00:00:00.000Z",
+   "modified": "2026-11-30T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--a1cb2020-7651-5876-b805-3c88ee793d40",
+   "target_ref": "malware--5992e751-2c19-5b49-846a-67884fed527c"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c58f3b57-6e03-5aae-a530-f399af49f63b",
+   "created": "2026-11-30T00:00:00.000Z",
+   "modified": "2026-11-30T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Sample 0281bdbb4a4e2347",
+   "description": "SHA-256 of a sample (agenttesla); get it from MalwareBazaar",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern_type": "stix",
+   "pattern": "[file:hashes.'SHA-256' = '0281bdbb4a4e23478129ec12d276e7ba2748f69352025ba49b3a325e46007fa6']",
+   "valid_from": "2026-11-30T00:00:00.000Z"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--ab356abb-38ec-5c96-8915-79574f45186d",
+   "created": "2026-11-30T00:00:00.000Z",
+   "modified": "2026-11-30T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--c58f3b57-6e03-5aae-a530-f399af49f63b",
+   "target_ref": "campaign--c6c0db77-9bfe-5958-b059-511b33cab0fd"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0c22b79b-240e-5955-b48f-e6041a51e1c4",
+   "created": "2026-11-30T00:00:00.000Z",
+   "modified": "2026-11-30T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--c58f3b57-6e03-5aae-a530-f399af49f63b",
+   "target_ref": "malware--5992e751-2c19-5b49-846a-67884fed527c"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--4da44482-6b7d-508d-bf57-9373470388c1",
+   "created": "2026-12-01T00:00:00.000Z",
+   "modified": "2026-12-01T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "name": "Sample 4d2759e8166280ab",
+   "description": "SHA-256 of a sample; get it from MalwareBazaar",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern_type": "stix",
+   "pattern": "[file:hashes.'SHA-256' = '4d2759e8166280abfa7fdb51358f498f53c1c6a2c89eb3b9b855fc235d6c366d']",
+   "valid_from": "2026-12-01T00:00:00.000Z"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--f44c2b3d-eb9b-5b31-98dc-816925c6457e",
+   "created": "2026-12-01T00:00:00.000Z",
+   "modified": "2026-12-01T00:00:00.000Z",
+   "created_by_ref": "identity--75a5bcea-c6d1-5822-b06d-9c54259c4ecd",
+   "object_marking_refs": [
+    "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+   ],
+   "relationship_type": "indicates",
+   "source_ref": "indicator--4da44482-6b7d-508d-bf57-9373470388c1",
+   "target_ref": "campaign--c6c0db77-9bfe-5958-b059-511b33cab0fd"
+  }
+ ]
+}
