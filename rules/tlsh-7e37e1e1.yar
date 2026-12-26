@@ -1,0 +1,27 @@
+rule Sightlines_tlsh_7e37e1e1_unknown
+{
+    meta:
+        author = "Sightlines (automatically generated)"
+        description = "Strings shared by the samples of campaign tlsh-7e37e1e1"
+        date = "2026-12-10"
+        campaign = "tlsh-7e37e1e1"
+        family = ""
+        hash = "21144c24c7af43234d2444831205721c3740e1d8e43a18a4001c5506317ce5fb"
+        reference = "https://sourcediver42.github.io/sightlines/campaigns/tlsh-7e37e1e1.json"
+        license = "Detection Rule License (DRL) 1.1"
+    strings:
+        $s0 = "HKCU\\Software\\Classes\\CLSID\\{68ddbb56-9d1d-4fd9-89c5-c0da2a625392}\\InprocServer32" wide
+        $s1 = "wsh.Run('cmd.exe /c for /F \"tokens=*\" %1 in (\\'wevtutil.exe el\\') DO wevtutil.exe cl \"%1\"',0,false);" ascii
+        $s2 = "Software\\Classes\\CLSID\\{BCDE0395-E52F-467C-8E3D-C4579291692E}" wide
+        $s3 = "var fso=new ActiveXObject('Scripting.FileSystemObject');" ascii
+        $s4 = "wsh.Run('vssadmin.exe Delete Shadows /All /Quiet',2,false);" ascii
+        $s5 = "var wsh=new ActiveXObject('WScript.Shell');" ascii
+        $s6 = "wsh.Run('taskkill /f /im explorer.exe',0,true);" ascii
+        $s7 = "SOFTWARE\\Microsoft\\Windows Advanced Threat Protection\\Status" ascii
+        $s8 = "var f=fso.GetFile(p);f.Attributes=0;var n=f.Size;" ascii
+        $s9 = "adingModel /d Apartment /f /reg:64 & taskkill /f /im explorer.exe & timeout /t 2 /nobreak >nul & %%w" wide
+        $s10 = "cmd.exe /c taskkill /f /im explorer.exe & ping -n 3 127.0.0.1 >nul & start explorer.exe" wide
+        $s11 = "var e=new Enumerator(fso.GetFolder(d).Files);" ascii
+    condition:
+        uint16(0) == 0x5A4D and filesize < 1307648 and 12 of them
+}
